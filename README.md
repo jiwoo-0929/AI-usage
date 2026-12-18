@@ -1,12 +1,12 @@
 # AI usage
 
-**Codex와 Claude의 한도, 다음 초기화 시각, 최근 작업을 한눈에 보는 데스크톱 앱**
+**Codex·Claude·Gemini의 사용 한도와 다음 초기화 시각을 한눈에 확인하세요.**
 
-Mac에서는 메뉴 막대, Windows에서는 작업 표시줄의 알림 영역에 표시됩니다. 팝업으로 두 서비스 상태를 비교하거나, 바탕화면에 위젯을 띄워 작업하면서 확인할 수 있습니다.
+Mac 메뉴 막대나 Windows 알림 영역에서 세 서비스의 한도를 비교할 수 있습니다. 바탕화면 위젯에서는 사용량과 함께 Codex·Claude Code의 최근 작업을 확인할 수 있습니다.
 
-**2.2.0 빌드 47** · macOS 13 이상 · Windows 11 x64 · 한국어 / English
+**2.3.0 빌드 48** · macOS 13 이상 · Windows 11 x64 · 한국어 / English
 
-[설치 파일](#다운로드) · [화면 미리보기](#화면-미리보기) · [설치](#설치) · [계정 연결](#계정-연결) · [사용법](#사용법) · [문제 해결](#문제-해결)
+[설치 파일](#다운로드) · [Gemini 연결](#gemini) · [화면 미리보기](#화면-미리보기) · [설치](#설치) · [계정 연결](#계정-연결) · [사용법](#사용법) · [문제 해결](#문제-해결)
 
 ## 다운로드
 
@@ -15,13 +15,19 @@ Mac에서는 메뉴 막대, Windows에서는 작업 표시줄의 알림 영역�
 | macOS | [DMG 다운로드][mac-dmg] · [ZIP 다운로드][mac-zip] | macOS 13 이상 · Apple Silicon / Intel 공용 |
 | Windows | [x64 ZIP 다운로드][win-zip] | Windows 11 x64 · Claude 로그인에 WebView2 Runtime 필요 |
 
-릴리스에 설치 파일, 각 파일의 SHA-256 체크섬, 라이선스가 있습니다. [AI usage 2.2.0 릴리스][release]
+릴리스에 설치 파일, 각 파일의 SHA-256 체크섬, 라이선스가 있습니다. [AI usage 2.3.0 릴리스][release]
+
+## 2.3.0에서 달라진 점
+
+- **Gemini**의 5시간·주간 사용률과 초기화까지 남은 시간을 팝업과 통합 위젯에 추가했습니다. [Gemini 연결 방법](GEMINI-2.3.0.md)
+- Gemini 앱의 한도 창이나 Chrome·Edge 확장 프로그램을 연결할 수 있습니다. 사용률을 직접 입력할 수도 있습니다.
+- Codex가 펫 이미지를 여러 파일에 나누어 저장해도 선택한 펫을 불러올 수 있도록 개선했습니다.
 
 ## 주요 기능
 
 | 기능 | 할 수 있는 일 |
 | --- | --- |
-| 한도 요약 | Codex와 Claude의 5시간·주간 한도, 소진율·잔여량, 초기화까지 남은 시간 확인 |
+| 한도 요약 | Codex·Claude·Gemini의 5시간·주간 한도, 소진율·잔여량, 초기화까지 남은 시간 확인 |
 | Claude 상세 | 5시간·7일 한도를 먼저 보고, 제공되는 모델별·추가 한도와 주간 사용 내역을 펼쳐 보기 |
 | 팝업과 위젯 | 각 화면의 디자인과 막대형·원형 게이지를 별도로 설정 |
 | 작업 목록 | Codex·Claude Code 작업 상태 확인, 지원되는 대화 열기, 목록에서 완료·중단 항목 정리 |
@@ -32,6 +38,19 @@ Mac에서는 메뉴 막대, Windows에서는 작업 표시줄의 알림 영역�
 ## 화면 미리보기
 
 <table>
+<tr><th>세 서비스의 한도와 Gemini 상세</th><th>Gemini 연결 설정</th></tr>
+<tr valign="top">
+<td><img src="./gemini-connected.png" alt="5시간·7일 사용률을 비교하는 팝업과 Gemini 상세 화면" width="285"></td>
+<td><img src="./gemini-settings.png" alt="Gemini 앱에서 읽기, Chrome·Edge 동기화, 사용률 직접 입력을 선택하는 계정 설정" width="480"></td>
+</tr>
+</table>
+
+위 두 화면은 macOS 2.3.0의 데모입니다. 사용률과 비용은 예시입니다.
+
+<details>
+<summary>이전 버전의 Claude 상세와 화면 모드 설정 보기</summary>
+
+<table>
 <tr><th>한도 팝업과 Claude 상세</th><th>Structural UI가 적용된 설정</th></tr>
 <tr valign="top">
 <td><img src="./claude-compact.png" alt="원형 게이지로 두 서비스의 한도를 보여 주는 팝업과 접힌 Claude 추가 상세" width="285"></td>
@@ -39,11 +58,13 @@ Mac에서는 메뉴 막대, Windows에서는 작업 표시줄의 알림 영역�
 </tr>
 </table>
 
-macOS 2.2.0 빌드 47의 데모 데이터입니다. 표시된 사용률과 비용은 예시입니다.
+</details>
+
+아래 디자인과 사용법 예시는 macOS 2.2.0 화면입니다. 2.3.0에서는 한도 목록과 상세 탭에 Gemini가 추가됩니다.
 
 ### 팝업 디자인 네 가지 비교
 
-메뉴 막대에서 AI usage 아이콘을 누른 뒤 팝업 오른쪽 위의 **디자인 메뉴**에서 바꿉니다. 아래 네 화면은 같은 데모 사용량을 막대형으로 표시합니다. 화면 위쪽에서 **막대형·원형**과 **사용량·잔여량**을 선택합니다. 하단의 **Codex·Claude** 탭으로 서비스별 상세 화면을 엽니다.
+메뉴 막대에서 AI usage 아이콘을 누른 뒤 팝업 오른쪽 위의 **디자인 메뉴**에서 바꿉니다. 아래 네 화면은 같은 데모 사용량을 막대형으로 표시합니다. 화면 위쪽에서 **막대형·원형**과 **사용량·잔여량**을 선택합니다. 하단에서 서비스 이름을 누르면 해당 서비스의 상세 화면이 열립니다.
 
 <table>
 <tr><th>Liquid Glass</th><th>Material 3 Expressive</th></tr>
@@ -134,18 +155,18 @@ Windows ZIP은 Authenticode 서명이 없는 교차 빌드입니다. 실제 Wind
 **macOS 터미널**
 
 ```sh
-shasum -a 256 -c AI-usage-2.2.0.dmg.sha256
+shasum -a 256 -c AI-usage-2.3.0.dmg.sha256
 ```
 
-ZIP을 받았다면 명령의 파일명을 `AI-usage-2.2.0-macOS.zip.sha256`으로 바꿉니다. `OK`가 표시되면 파일이 체크섬과 일치합니다.
+ZIP을 받았다면 명령의 파일명을 `AI-usage-2.3.0-macOS.zip.sha256`으로 바꿉니다. `OK`가 표시되면 파일이 체크섬과 일치합니다.
 
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash .\AI-usage-Windows-2.2.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\AI-usage-Windows-2.3.0-win-x64.zip -Algorithm SHA256
 ```
 
-`Hash` 값이 릴리스의 `AI-usage-Windows-2.2.0-win-x64.zip.sha256`에 적힌 값과 일치하는지 확인합니다.
+`Hash` 값이 릴리스의 `AI-usage-Windows-2.3.0-win-x64.zip.sha256`에 적힌 값과 일치하는지 확인합니다.
 
 ### 업데이트
 
@@ -168,6 +189,15 @@ AI usage는 설치된 Codex의 로컬 `app-server`를 통해 계정의 한도와
 3. 앱으로 돌아와 새로고침합니다. 여러 Claude 조직에 속해 있다면 현재 표시된 조직과 사용하려는 계정을 확인합니다.
 
 한 서비스만 연결해도 해당 서비스의 수치를 볼 수 있습니다. 플랜이나 서버 응답에 따라 일부 한도 또는 주간 사용 내역이 없을 수 있습니다.
+
+### Gemini
+
+1. AI usage의 **설정 → 계정**에서 **Gemini 앱에서 읽기**를 켭니다.
+2. Mac에서는 **시스템 설정 → 개인정보 보호 및 보안 → 기기 제어 및 데이터 접근**에서 **AI usage**를 허용합니다. macOS 버전에 따라 **손쉬운 사용**으로 표시됩니다. 메뉴 막대 표시 설정과는 별개이며, 시스템 전체에 적용되는 권한입니다.
+3. Gemini 앱에서 **설정 → 사용량 한도**를 열어 둡니다. AI usage는 약 5초마다 이 창에 표시된 값이 바뀌었는지 확인합니다. 수치가 오래됐다면 Gemini 한도 창에서 새로고침합니다.
+4. 팝업에서 동기화 상태를 확인하고 **설정 → 위젯**에서 Gemini를 표시합니다. Gemini는 통합 위젯에서 볼 수 있고, 분리 배치는 Claude와 Codex 전용입니다.
+
+Windows에서는 Gemini가 한도 화면을 별도 창으로 제공해야 합니다. 앱에서 읽기 어려운 경우 [Chrome·Edge 연결 또는 사용률 직접 입력](GEMINI-2.3.0.md)을 이용하세요. 직접 입력한 값은 초기화 시각과 알림을 지원하지 않습니다.
 
 ## 사용법
 
@@ -204,6 +234,8 @@ AI usage는 설치된 Codex의 로컬 `app-server`를 통해 계정의 한도와
 
 ### 토큰 수·비용·추이
 
+Gemini는 앱의 한도만 표시합니다. Gemini API·CLI 사용량과 토큰 비용은 합산하지 않습니다.
+
 | 항목 | 읽는 방법 |
 | --- | --- |
 | 오늘 토큰 수 | 팝업의 `Σ`에서 서비스별 집계를 확인합니다. 계정 또는 기기에서 확인된 데이터에 따라 값이 일부만 표시될 수 있습니다. |
@@ -216,6 +248,7 @@ AI usage는 설치된 Codex의 로컬 `app-server`를 통해 계정의 한도와
 | --- | --- |
 | Codex 사용량 한도 | 설치된 Codex의 `app-server`에서 현재 로그인한 계정의 한도와 일별 통계를 읽습니다. |
 | Claude 사용량 한도 | Claude 로그인 세션으로 계정의 사용량을 읽습니다. macOS는 세션을 Keychain에 저장하며, Windows는 현재 사용자 범위 DPAPI를 사용합니다. |
+| Gemini 사용량 한도 | 사용률, 제공된 초기화 시각, 읽은 시각과 출처를 기기에 저장합니다. Gemini 대화, 쿠키, 로그인 토큰, API 키는 가져오지 않습니다. |
 | 작업 상태·로컬 토큰 | 이 기기에 있는 Codex·Claude Code의 로컬 기록을 사용합니다. 같은 계정이라도 다른 기기나 클라우드 세션 기록은 로컬 비용에 포함되지 않을 수 있습니다. |
 | 사용량 추이 | 사용자가 기록을 켜면 사용량 수치를 기기에 최대 14일 보관합니다. 설정에서 기록을 지울 수 있습니다. |
 
@@ -227,6 +260,7 @@ Claude 연동은 문서화되지 않은 웹 사용량 경로에 의존합니다.
 | --- | --- |
 | **Codex 한도에 수치가 안 보임** | 같은 컴퓨터의 Codex 앱·CLI에 로그인됐는지 확인한 뒤 팝업을 새로고침합니다. Windows에서는 실행 파일 경로도 확인합니다. |
 | **Claude 데이터나 주간 내역이 없음** | Claude 상세에서 재로그인하고 새로고침합니다. 주간 내역은 계정에서 제공할 때만 표시됩니다. |
+| **Gemini 수치가 없거나 오래됨** | [연결 설정](#gemini)과 Gemini의 한도 창을 확인하세요. 창을 닫으면 앱에서 읽기가 멈춥니다. 수치가 그대로면 마지막 변경 시각을 유지하며, 15분이 지나면 이전 기록으로 표시됩니다. |
 | **Windows Claude 로그인 창이 비어 있음** | WebView2 Evergreen Runtime 설치 여부를 확인합니다. [Microsoft WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) |
 | **위젯이 안 보임** | 메뉴 막대·트레이 팝업에서 위젯을 켭니다. 분리 배치라면 Claude·Codex 위젯의 표시 설정을 확인합니다. |
 | **앱 실행 전 개발자 경고가 나옴** | 이 저장소에서 받은 파일인지 먼저 확인하고 SHA-256을 대조합니다. Mac 배포판은 미공증이며 Windows 배포판에는 Authenticode 서명이 없습니다. [Apple의 앱 실행 안내](https://support.apple.com/ko-kr/102445) |
@@ -236,19 +270,20 @@ Claude 연동은 문서화되지 않은 웹 사용량 경로에 의존합니다.
 
 ## 배포 검증
 
-| 항목 | 2.2.0 빌드 47에서 확인한 범위 |
+| 항목 | 2.3.0 빌드 48에서 확인한 범위 |
 | --- | --- |
-| macOS | Apple Silicon·Intel 공용 바이너리. Mac 설치·실행, 호환성 검사 272개, 위젯 검사 43개 통과 |
-| Windows | 파일 버전 `2.2.0.47`. Mac에서 Windows x64로 교차 빌드, Core 테스트 356개 통과. WPF·시작 프로그램 코드 컴파일 확인. Windows에서 실제 실행하는 검증은 미실시 |
-| 공개 파일 | GitHub Release에 첨부한 DMG·ZIP 세 개의 크기와 SHA-256이 배포본과 일치 |
+| macOS | Apple Silicon·Intel 공용 바이너리. Apple Silicon에서 설치·실행 확인. 호환성·렌더링 검사 300개, 위젯 검사 43개 통과. Intel에서 실행 미검증 |
+| Windows | 파일 버전 `2.3.0.48`. Mac에서 Windows x64로 교차 빌드, Core 테스트 375개 통과. WPF·시작 프로그램 코드 컴파일 확인. Windows에서 실제 실행하는 검증은 미실시 |
+| Gemini | 브라우저 확장 테스트 8개 통과. 한도 화면 파싱과 위젯 표시를 예시 데이터로 확인. 실제 계정의 앱·브라우저 자동 동기화는 미검증 |
+| 배포 파일 | macOS DMG·ZIP의 앱 파일 일치 확인. 세 설치 파일의 무결성과 SHA-256 검증 |
 
-변경 내용과 설치 파일은 릴리스 페이지에서 확인할 수 있습니다. [AI usage 2.2.0 릴리스][release]
+변경 내용과 설치 파일은 릴리스 페이지에서 확인할 수 있습니다. [AI usage 2.3.0 릴리스][release]
 
 ## 원본 프로젝트와 라이선스
 
 AI usage는 Jaewoo Lee의 **ClaudeUsage**를 바탕으로 만든 배포판입니다. 원본 프로젝트와 MIT 라이선스의 저작권 고지는 아래에서 확인할 수 있습니다. [원본 ClaudeUsage](https://github.com/jaewoo4200/ClaudeUsage) · [MIT 라이선스 및 저작권 고지](LICENSE)
 
-[release]: https://github.com/jiwoo-0929/AI-usage/releases/tag/ai-usage-v2.2.0
-[mac-dmg]: https://github.com/jiwoo-0929/AI-usage/releases/download/ai-usage-v2.2.0/AI-usage-2.2.0.dmg
-[mac-zip]: https://github.com/jiwoo-0929/AI-usage/releases/download/ai-usage-v2.2.0/AI-usage-2.2.0-macOS.zip
-[win-zip]: https://github.com/jiwoo-0929/AI-usage/releases/download/ai-usage-v2.2.0/AI-usage-Windows-2.2.0-win-x64.zip
+[release]: https://github.com/jiwoo-0929/AI-usage/releases/tag/ai-usage-v2.3.0
+[mac-dmg]: https://github.com/jiwoo-0929/AI-usage/releases/download/ai-usage-v2.3.0/AI-usage-2.3.0.dmg
+[mac-zip]: https://github.com/jiwoo-0929/AI-usage/releases/download/ai-usage-v2.3.0/AI-usage-2.3.0-macOS.zip
+[win-zip]: https://github.com/jiwoo-0929/AI-usage/releases/download/ai-usage-v2.3.0/AI-usage-Windows-2.3.0-win-x64.zip
